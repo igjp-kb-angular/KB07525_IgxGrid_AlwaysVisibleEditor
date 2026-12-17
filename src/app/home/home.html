@@ -1,0 +1,45 @@
+<div style="padding: 24px">
+  <igx-grid
+    #grid1
+    class="compact-grid"
+    [data]="localData()"
+    primaryKey="id"
+    [autoGenerate]="false"
+    width="1000px"
+    height="500px"
+    (gridKeydown)="customKeydown($event)"
+  >
+    <igx-column field="id" header="Id" [cellClasses]="{ 'skipped-cell': true }"></igx-column>
+    <igx-column field="productId" header="Product Id" [cellClasses]="{ 'skipped-cell': true }"></igx-column>
+    <igx-column field="productName" header="Product Name">
+      <ng-template igxCell let-cell="cell">
+        <input type="text" class="editor" [value]="cell.value" (change)="updateCell(cell, $event)" />
+      </ng-template>
+    </igx-column>
+    <igx-column field="productName" header="Product Name2" [cellClasses]="{ 'skipped-cell': true }"></igx-column>
+    <igx-column field="color" header="Color" [cellClasses]="{ 'skipped-cell': true }"></igx-column>
+    <igx-column-group header="Price Tag">
+      <igx-column field="position" header="Position">
+        <ng-template igxCell let-cell="cell">
+          <select class="editor" [value]="cell.value" (change)="updateCell(cell, $event)">
+            <option value="top">top</option>
+            <option value="middle">middle</option>
+            <option value="bottom">bottom</option>
+          </select>
+        </ng-template>
+      </igx-column>
+      <igx-column field="position" header="Position2" [cellClasses]="{ 'skipped-cell': true }"></igx-column>
+      <igx-column field="design" header="Design">
+        <ng-template igxCell let-cell="cell">
+          <select class="editor" [value]="cell.value" (change)="updateCell(cell, $event)">
+            <option value="A">A</option>
+            <option value="B">B</option>
+            <option value="C">C</option>
+          </select>
+        </ng-template>
+      </igx-column>
+    </igx-column-group>
+    <igx-column field="unitPrice" header="UnitPrice" [cellClasses]="{ 'skipped-cell': true }"></igx-column>
+    <igx-paginator [perPage]="10"></igx-paginator>
+  </igx-grid>
+</div>
